@@ -1,4 +1,5 @@
-#include "popup.hpp"
+
+ #include "popup.hpp"
 #include "zgd.hpp"
 
 #include <algorithm>
@@ -56,8 +57,9 @@ void ZepyroPopup::buildReplay(CCMenu* menu) {
     }
 
     for (auto const& feature : FEATURES) {
-        if (std::string_view(feature.setting) == "slow-motion-replay")
-            this->addRow(menu, feature, 6);
+        std::string_view key = feature.setting;
+        if (key == "slow-motion-replay") this->addRow(menu, feature, 6);
+        if (key == "replay-loop") this->addRow(menu, feature, 7);
     }
 }
 
@@ -83,9 +85,22 @@ void ZepyroPopup::addChoice(
 void ZepyroPopup::buildRecorder(CCMenu* menu) {
     this->addText(zgd::video::status(), {CONTENT_CENTER, 197.f}, 260.f);
 
-    this->addChoice(menu, "Resolution", "video-height", {720, 1080, 1440, 2160}, 2160, "p", 168.f);
-    this->addChoice(menu, "FPS", "video-fps", {30, 60, 120, 240}, 60, " FPS", 140.f);
-    this->addChoice(menu, "Bitrate", "video-mbps", {12, 25, 50, 100}, 100, " Mbps", 112.f);
+    this->addChoice(menu, "Resolution", "video-height", {720, 1080, 1440, 2160}, 2160, "p", 176.f);
+    this->addChoice(menu, "FPS", "video-fps", {30, 60, 120, 240}, 60, " FPS", 153.f);
+    this->addChoice(menu, "Bitrate", "video-mbps", {12, 25, 50, 100}, 100, " Mbps", 130.f);
+
+    // Lossless: no compression loss, very large .mkv files
+    this->addText("Lossless", {CONTENT_LEFT + 60.f, 107.f}, 100.f);
+    auto lossless = CCMenuItemExt::createTogglerWithStandardSprites(
+        .55f,
+        [](CCMenuItemToggler* sender) {
+            // isToggled() still holds the old state inside the callback
+            Mod::get()->setSettingValue<bool>("lossless-render", !sender->isToggled());
+        }
+    );
+    lossless->toggle(Mod::get()->getSettingValue<bool>("lossless-render"));
+    lossless->setPosition({CONTENT_RIGHT - 55.f, 107.f});
+    menu->addChild(lossless);
 
     if (zgd::video::active()) {
         this->addButton(menu, "Stop Recording", "GJ_button_06.png", {CONTENT_CENTER, 75.f}, [this](auto) {
@@ -106,7 +121,7 @@ void ZepyroPopup::buildRecorder(CCMenu* menu) {
         });
     }
 
-    this->addText("2160p is 4K. Video only, no audio.", {CONTENT_CENTER, 50.f}, 250.f, .3f);
+    this->addText("2160p is 4K. Lossless makes huge files. Video only, no audio.", {CONTENT_CENTER, 50.f}, 250.f, .3f);
 }
 
 void ZepyroPopup::addRow(CCMenu* menu, Feature const& feature, int row) {
