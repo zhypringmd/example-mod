@@ -1,4 +1,4 @@
-
+ 
 #pragma once
 
 #include <algorithm>
@@ -60,6 +60,7 @@ inline constexpr Feature FEATURES[] = {
     {"Custom Trail Opacity", "custom-trail-opacity", Category::Cosmetics},
     {"Rainbow Trail", "rgb-trail", Category::Cosmetics},
     {"Icon Unlock", "icon-unlock", Category::Cosmetics},
+    {"No Death Effect", "no-death-effect", Category::Cosmetics},
 
     // PLAYER
     {"Noclip", "noclip", Category::Player},
@@ -73,6 +74,11 @@ inline constexpr Feature FEATURES[] = {
     {"Level Progress Bar", "level-progress-bar", Category::Performance},
     {"Accurate Percentage", "accurate-percentage", Category::Performance},
     {"FPS Counter", "fps-counter", Category::Performance},
+    {"TPS Counter", "tps-counter", Category::Performance},
+    {"Show Attempts", "show-attempts", Category::Statistics},
+    {"Level Timer", "level-timer", Category::Statistics},
+    {"Show Level ID", "show-level-id", Category::Statistics},
+    {"Show Object Count", "show-object-count", Category::Statistics},
 
     // HITBOXES
     {"Show Hitboxes", "show-hitboxes", Category::Hitboxes},
@@ -88,6 +94,7 @@ inline constexpr Feature FEATURES[] = {
     {"Backstepper", "replay-backstepper", Category::Replay},
     {"Replay Browser", "replay-browser", Category::Replay},
     {"Save Replay", "save-replay", Category::Replay},
+    {"Replay Loop", "replay-loop", Category::Replay},
 
     // RECORDER
     {"Lossless Replay Rendering", "lossless-render", Category::Recorder},
@@ -98,6 +105,11 @@ inline constexpr Feature FEATURES[] = {
     // VISUALS
     {"Disable Shaders", "disable-shaders", Category::Visuals},
     {"Camera Lock", "camera-lock", Category::Visuals},
+    {"Show Layout", "show-layout", Category::Visuals},
+    {"Hide Ground", "hide-ground", Category::Visuals},
+    {"Hide Background", "hide-background", Category::Visuals},
+    {"Hide Progress Bar", "hide-progress-bar", Category::Visuals},
+    {"Hide Pause Button", "hide-pause-button", Category::Visuals},
 
     // EXISTING FEATURES
     {"No Effects", "no-effects", Category::Cosmetics},
@@ -122,7 +134,7 @@ inline constexpr Feature FEATURES[] = {
 
 // Existing working features only.
 // New features stay marked Soon until their actual game hooks are implemented.
-inline constexpr std::array<std::string_view, 22> READY = {
+inline constexpr std::array<std::string_view, 47> READY = {
     "wave-trail",
     "no-effects",
     "no-orb-rings",
@@ -145,6 +157,31 @@ inline constexpr std::array<std::string_view, 22> READY = {
     "route-visualization",
     "best-segment-time",
     "session-comparison",
+    "classic-wave-trail",
+    "no-wave-effects",
+    "no-particles",
+    "custom-trail-color",
+    "custom-trail-opacity",
+    "icon-unlock",
+    "fps-counter",
+    "level-progress-bar",
+    "accurate-percentage",
+    "instant-respawn",
+    "auto-retry",
+    "auto-checkpoint",
+    "lossless-render",
+    "show-attempts",
+    "level-timer",
+    "tps-counter",
+    "show-level-id",
+    "show-object-count",
+    "show-layout",
+    "hide-ground",
+    "hide-background",
+    "hide-progress-bar",
+    "hide-pause-button",
+    "no-death-effect",
+    "replay-loop",
 };
 
 inline bool isReady(Feature const& feature) {
