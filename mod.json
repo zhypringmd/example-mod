@@ -1,5 +1,4 @@
 
-
 {
   "geode": "5.11.2",
   "gd": {
@@ -25,7 +24,6 @@
       "default": "Tab",
       "category": "universal"
     },
-
     "cosmetics-title": {
       "type": "title",
       "name": "Cosmetics"
@@ -85,7 +83,23 @@
       "name": "Icon Unlock",
       "default": false
     },
-
+    "trail-color-p1": {
+      "type": "color",
+      "name": "Trail Color (Player 1)",
+      "default": "#00E5FF"
+    },
+    "trail-color-p2": {
+      "type": "color",
+      "name": "Trail Color (Player 2)",
+      "default": "#FF4081"
+    },
+    "trail-opacity": {
+      "type": "int",
+      "name": "Trail Opacity (%)",
+      "default": 100,
+      "min": 0,
+      "max": 100
+    },
     "player-title": {
       "type": "title",
       "name": "Player Hacks"
@@ -120,7 +134,6 @@
       "name": "Show Player Trajectory",
       "default": false
     },
-
     "hitbox-title": {
       "type": "title",
       "name": "Hitbox Tools"
@@ -145,7 +158,6 @@
       "name": "Player Core Hitbox",
       "default": false
     },
-
     "physics-title": {
       "type": "title",
       "name": "Physics and Performance"
@@ -180,7 +192,6 @@
       "name": "FPS Counter",
       "default": false
     },
-
     "replay-title": {
       "type": "title",
       "name": "Botting and Replay"
@@ -220,7 +231,6 @@
       "name": "Save Replay",
       "default": false
     },
-
     "recorder-title": {
       "type": "title",
       "name": "Internal Recorder and Renderer"
@@ -240,7 +250,6 @@
       "name": "Lossless Replay Rendering",
       "default": false
     },
-
     "advanced-player-title": {
       "type": "title",
       "name": "16. Advanced Player Tools"
@@ -280,7 +289,6 @@
       "name": "Custom Dash Distance",
       "default": false
     },
-
     "advanced-replay-title": {
       "type": "title",
       "name": "17. Advanced Replay Tools"
@@ -320,7 +328,6 @@
       "name": "Automatic Best Replay Saving",
       "default": false
     },
-
     "level-analysis-title": {
       "type": "title",
       "name": "18. Advanced Level Analysis"
@@ -360,7 +367,6 @@
       "name": "Pathfinder",
       "default": false
     },
-
     "advanced-visual-title": {
       "type": "title",
       "name": "19. Advanced Visual Tools"
@@ -405,7 +411,6 @@
       "name": "Visual Presets",
       "default": false
     },
-
     "automation-title": {
       "type": "title",
       "name": "20. Automation"
@@ -440,7 +445,6 @@
       "name": "Scheduled Replay Rendering",
       "default": false
     },
-
     "advanced-stats-title": {
       "type": "title",
       "name": "21. Advanced Statistics"
@@ -479,6 +483,97 @@
       "type": "bool",
       "name": "Completion Rate",
       "default": false
+    },
+    "tps-counter": {
+      "type": "bool",
+      "name": "TPS Counter",
+      "default": false
+    },
+    "show-attempts": {
+      "type": "bool",
+      "name": "Show Attempts",
+      "default": false
+    },
+    "level-timer": {
+      "type": "bool",
+      "name": "Level Timer",
+      "default": false
+    },
+    "show-level-id": {
+      "type": "bool",
+      "name": "Show Level ID",
+      "default": false
+    },
+    "show-object-count": {
+      "type": "bool",
+      "name": "Show Object Count",
+      "default": false
+    },
+    "no-death-effect": {
+      "type": "bool",
+      "name": "No Death Effect",
+      "default": false
+    },
+    "replay-loop": {
+      "type": "bool",
+      "name": "Replay Loop",
+      "default": false
+    },
+    "show-layout": {
+      "type": "bool",
+      "name": "Show Layout",
+      "default": false
+    },
+    "hide-ground": {
+      "type": "bool",
+      "name": "Hide Ground",
+      "default": false
+    },
+    "hide-background": {
+      "type": "bool",
+      "name": "Hide Background",
+      "default": false
+    },
+    "hide-progress-bar": {
+      "type": "bool",
+      "name": "Hide Progress Bar",
+      "default": false
+    },
+    "hide-pause-button": {
+      "type": "bool",
+      "name": "Hide Pause Button",
+      "default": false
+    },
+    "auto-checkpoint-seconds": {
+      "type": "int",
+      "name": "Auto Checkpoint Interval (seconds)",
+      "default": 3,
+      "min": 1,
+      "max": 30
+    },
+    "quick-restart-key": {
+      "type": "keybind",
+      "name": "Quick Restart",
+      "default": "F5",
+      "category": "universal"
+    },
+    "quick-exit-key": {
+      "type": "keybind",
+      "name": "Quick Exit",
+      "default": "F6",
+      "category": "universal"
+    },
+    "copy-level-id-key": {
+      "type": "keybind",
+      "name": "Copy Level ID",
+      "default": "F7",
+      "category": "universal"
+    },
+    "copy-level-name-key": {
+      "type": "keybind",
+      "name": "Copy Level Name",
+      "default": "F8",
+      "category": "universal"
     }
   }
 }
