@@ -67,27 +67,53 @@ namespace {
         Notification::create(text, icon)->show();
     }
 
+    // Tries the wanted codecs in order and keeps the first one that opens
+    bool tryCodecs(
+        Capture& capture, ffmpeg::RenderSettings settings,
+        std::vector<char const*> const& wanted, std::vector<std::string> const& codecs
+    ) {
+        for (auto name : wanted) {
+            if (std::find(codecs.begin(), codecs.end(), name) == codecs.end()) continue;
+
+            auto encoder = std::make_unique<ffmpeg::events::Recorder>();
+            if (!encoder->isValid()) return false;
+
+            settings.m_codec = name;
+            auto result = encoder->init(settings);
+            if (result.isOk()) {
+                capture.encoder = std::move(encoder);
+                capture.codec = name;
+                capture.fileName = settings.m_outputFile.filename().string();
+                return true;
+            }
+            log::warn("Encoder {} failed: {}", name, result.unwrapErr());
+        }
+        return false;
+    }
+
     // Opens the first encoder that works. Hardware encoders are much faster,
     // but can be listed on devices without the hardware, so each one is tried.
     bool openEncoder(Capture& capture, ffmpeg::RenderSettings settings) {
         auto codecs = ffmpeg::events::Recorder::getAvailableCodecs();
 
-        for (auto wanted : {"h264_nvenc", "h264_amf", "h264_mediacodec", "libx264", "h264_mf", "mpeg4"}) {
-            if (std::find(codecs.begin(), codecs.end(), wanted) == codecs.end()) continue;
+        // "Lossless Replay Rendering": no compression loss. The files are very
+        // large and use .mkv, because .mp4 cannot hold these codecs.
+        if (Mod::get()->getSettingValue<bool>("lossless-render")) {
+            auto lossless = settings;
+            lossless.m_outputFile.replace_extension(".mkv");
+            if (tryCodecs(capture, lossless, {"ffv1", "utvideo", "huffyuv"}, codecs)) return true;
 
-            auto encoder = std::make_unique<ffmpeg::events::Recorder>();
-            if (!encoder->isValid()) return false;
-
-            settings.m_codec = wanted;
-            auto result = encoder->init(settings);
-            if (result.isOk()) {
-                capture.encoder = std::move(encoder);
-                capture.codec = wanted;
-                return true;
-            }
-            log::warn("Encoder {} failed: {}", wanted, result.unwrapErr());
+            Notification::create(
+                "No lossless encoder in FFmpeg API, rendering at the highest quality instead",
+                NotificationIcon::Warning
+            )->show();
         }
-        return false;
+
+        return tryCodecs(
+            capture, settings,
+            {"h264_nvenc", "h264_amf", "h264_mediacodec", "libx264", "h264_mf", "mpeg4"},
+            codecs
+        );
     }
 
     // Encoder thread: no game or cocos calls allowed here
