@@ -4,6 +4,8 @@
 
 using namespace geode::prelude;
 
+void zepyroShowMenu();
+
 class $modify(ZepyroMenu, MenuLayer) {
     bool init() {
         if (!MenuLayer::init())
@@ -41,10 +43,6 @@ class $modify(ZepyroMenu, MenuLayer) {
     }
 
     void openMenu(CCObject*) {
-        FLAlertLayer::create(
-            "ZepyroGDHack",
-            "ZepyroGDHack is loaded!",
-            "Close"
-        )->show();
+        zepyroShowMenu();
     }
 };
