@@ -114,7 +114,7 @@ inline constexpr Feature FEATURES[] = {
 };
 
 // Only these have game code behind them; the rest show as "Soon"
-inline constexpr std::array<std::string_view, 16> READY = {
+inline constexpr std::array<std::string_view, 22> READY = {
     "wave-trail",
     "no-effects",
     "no-orb-rings",
@@ -131,6 +131,12 @@ inline constexpr std::array<std::string_view, 16> READY = {
     "average-cps",
     "progress-history",
     "completion-rate",
+    "camera-lock",
+    "auto-screenshot-completion",
+    "auto-save-replay",
+    "route-visualization",
+    "best-segment-time",
+    "session-comparison",
 };
 
 inline bool isReady(Feature const& feature) {
