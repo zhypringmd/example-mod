@@ -1,6 +1,6 @@
 
 {
-    "geode": "v5.0.0",
+    "geode": "$GEODE_VERSION",
     "gd": {
         "win": "2.2081",
         "android": "2.2081"
@@ -8,6 +8,6 @@
     "id": "zepyro.gdhack",
     "name": "ZepyroGDHack",
     "version": "v1.0.0",
-    "developer": "ZepyroGDHack",
-    "description": "A free, community-driven Geometry Dash mod menu."
+    "developer": "Zepyro",
+    "description": "A free and customizable Geometry Dash mod menu."
 }
