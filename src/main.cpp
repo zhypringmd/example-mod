@@ -31,14 +31,12 @@ class $modify(ZepyroMenu, MenuLayer) {
 
         auto menu = CCMenu::create();
         menu->addChild(button);
-
         menu->setPosition(
             winSize.width - 55.f,
             winSize.height - 45.f
         );
 
         this->addChild(menu, 999);
-
         return true;
     }
 
