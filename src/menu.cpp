@@ -1,4 +1,4 @@
-include "menu.hpp"
+#include "menu.hpp"
 
 #include <Geode/Geode.hpp>
 #include <Geode/binding/ButtonSprite.hpp>
