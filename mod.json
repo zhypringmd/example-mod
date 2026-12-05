@@ -358,6 +358,42 @@
       "type": "bool",
       "name": "Completion Rate",
       "default": false
+    },
+
+"block-hitbox": {
+  "type": "bool",
+  "name": "Block Hitbox",
+  "default": true
+},
+"rotation-hitbox": {
+  "type": "bool",
+  "name": "Rotation Hitbox",
+  "default": true
+},
+"player-core-hitbox": {
+  "type": "bool",
+  "name": "Player Core Hitbox",
+  "default": true
+},
+"replay-speedhack": {
+  "type": "bool",
+  "name": "Speedhack",
+  "default": false
+},
+"replay-stepper": {
+  "type": "bool",
+  "name": "Stepper",
+  "default": false
+},
+"replay-backstepper": {
+  "type": "bool",
+  "name": "Backstepper",
+  "default": false
+},
+"icon-unlock": {
+  "type": "bool",
+  "name": "Icon Unlock",
+  "default": false
     }
   }
 }
