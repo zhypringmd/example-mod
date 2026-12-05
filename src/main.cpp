@@ -1,46 +1,63 @@
+include "menu.hpp"
 
 #include <Geode/Geode.hpp>
+#include <Geode/loader/SettingV3.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <Geode/modify/PauseLayer.hpp>
+#include <Geode/ui/BasedButtonSprite.hpp>
 
 using namespace geode::prelude;
 
-void zepyroShowMenu();
+namespace {
+    CircleButtonSprite* createMenuButtonSprite(CircleBaseSize size) {
+        auto label = CCLabelBMFont::create("ZGD", "bigFont.fnt");
+        return CircleButtonSprite::create(label, CircleBaseColor::Green, size);
+    }
+}
 
-class $modify(ZepyroMenu, MenuLayer) {
+class $modify(ZepyroMenuLayer, MenuLayer) {
     bool init() {
         if (!MenuLayer::init())
             return false;
 
-        auto winSize = CCDirector::sharedDirector()->getWinSize();
+        // Join the game's own bottom row so it never overlaps other buttons
+        if (auto menu = this->getChildByID("bottom-menu")) {
+            auto button = CCMenuItemExt::createSpriteExtra(
+                createMenuButtonSprite(CircleBaseSize::MediumAlt),
+                [](auto) { zepyroToggleMenu(); }
+            );
+            button->setID("open-button"_spr);
+            menu->addChild(button);
+            menu->updateLayout();
+        }
 
-        auto sprite = ButtonSprite::create(
-            "ZGDH",
-            45,
-            true,
-            "goldFont.fnt",
-            "GJ_button_01.png",
-            30.f,
-            0.7f
-        );
-
-        auto button = CCMenuItemSpriteExtra::create(
-            sprite,
-            this,
-            menu_selector(ZepyroMenu::openMenu)
-        );
-
-        auto menu = CCMenu::create();
-        menu->addChild(button);
-        menu->setPosition(
-            winSize.width - 55.f,
-            winSize.height - 45.f
-        );
-
-        this->addChild(menu, 999);
         return true;
     }
+};
 
-    void openMenu(CCObject*) {
-        zepyroShowMenu();
+class $modify(ZepyroPauseLayer, PauseLayer) {
+    void customSetup() {
+        PauseLayer::customSetup();
+
+        auto button = CCMenuItemExt::createSpriteExtra(
+            createMenuButtonSprite(CircleBaseSize::Small),
+            [](auto) { zepyroToggleMenu(); }
+        );
+        button->setID("open-button"_spr);
+
+        auto winSize = CCDirector::get()->getWinSize();
+        auto menu = CCMenu::create();
+        menu->setID("open-menu"_spr);
+        menu->setPosition({0.f, 0.f});
+        button->setPosition({25.f, winSize.height - 25.f});
+        menu->addChild(button);
+        this->addChild(menu, 10);
     }
 };
+
+$on_mod(Loaded) {
+    listenForKeybindSettingPresses("menu-keybind", [](Keybind const&, bool down, bool repeat, double) {
+        if (down && !repeat)
+            zepyroToggleMenu();
+    });
+}
