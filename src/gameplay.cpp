@@ -1,4 +1,4 @@
-/ Game hooks behind the menu toggles
+// Game hooks behind the menu toggles
 #include "zgd.hpp"
 
 #include <Geode/Geode.hpp>
