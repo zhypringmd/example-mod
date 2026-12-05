@@ -394,6 +394,7 @@
   "type": "bool",
   "name": "Icon Unlock",
   "default": false
+   
     }
   }
 }
