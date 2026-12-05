@@ -11,7 +11,6 @@ struct Feature {
     int category;
 };
 
-// These are settings that currently exist in your mod.json.
 static Feature features[] = {
     {"2.1 Wave Trail", "wave-trail", 0},
     {"No Effects", "no-effects", 0},
@@ -103,17 +102,15 @@ static const char* categories[] = {
 
 class ZepyroMenuController : public CCNode {
 protected:
-    FLAlertLayer* m_popup = nullptr;
     int m_category = 0;
-
     CCMenu* m_featureMenu = nullptr;
     CCLabelBMFont* m_categoryLabel = nullptr;
 
 public:
-    static ZepyroMenuController* create(FLAlertLayer* popup) {
+    static ZepyroMenuController* create() {
         auto ret = new ZepyroMenuController();
 
-        if (ret && ret->init(popup)) {
+        if (ret && ret->init()) {
             ret->autorelease();
             return ret;
         }
@@ -122,16 +119,14 @@ public:
         return nullptr;
     }
 
-    bool init(FLAlertLayer* popup) {
+    bool init() {
         if (!CCNode::init())
             return false;
 
-        m_popup = popup;
-        this->setContentSize(popup->getContentSize());
+        auto size = CCDirector::sharedDirector()->getWinSize();
 
-        auto size = popup->getContentSize();
+        this->setContentSize(size);
 
-        // Category title
         m_categoryLabel = CCLabelBMFont::create(
             categories[m_category],
             "goldFont.fnt"
@@ -140,20 +135,14 @@ public:
         m_categoryLabel->setScale(0.65f);
         m_categoryLabel->setPosition(
             size.width * 0.5f,
-            size.height * 0.72f
+            size.height * 0.75f
         );
 
         this->addChild(m_categoryLabel, 2);
 
-        // Previous category
         auto prevSprite = ButtonSprite::create(
-            "<",
-            30,
-            true,
-            "goldFont.fnt",
-            "GJ_button_05.png",
-            25.f,
-            0.7f
+            "<", 30, true, "goldFont.fnt",
+            "GJ_button_05.png", 25.f, 0.7f
         );
 
         auto prev = CCMenuItemSpriteExtra::create(
@@ -162,15 +151,9 @@ public:
             menu_selector(ZepyroMenuController::previousCategory)
         );
 
-        // Next category
         auto nextSprite = ButtonSprite::create(
-            ">",
-            30,
-            true,
-            "goldFont.fnt",
-            "GJ_button_05.png",
-            25.f,
-            0.7f
+            ">", 30, true, "goldFont.fnt",
+            "GJ_button_05.png", 25.f, 0.7f
         );
 
         auto next = CCMenuItemSpriteExtra::create(
@@ -188,12 +171,12 @@ public:
 
         navigation->setPosition(
             size.width * 0.5f,
-            size.height * 0.61f
+            size.height * 0.64f
         );
 
         this->addChild(navigation, 2);
 
-        this->refreshFeatures();
+        refreshFeatures();
         return true;
     }
 
@@ -221,7 +204,7 @@ public:
         m_featureMenu = CCMenu::create();
         m_featureMenu->setPosition(
             this->getContentSize().width * 0.5f,
-            this->getContentSize().height * 0.43f
+            this->getContentSize().height * 0.48f
         );
 
         int row = 0;
@@ -248,7 +231,7 @@ public:
                 features[i].setting
             );
 
-            toggle->setToggleState(enabled);
+            toggle->toggle(enabled);
             toggle->setPosition(105.f, -row * 25.f);
 
             auto label = CCLabelBMFont::create(
@@ -308,7 +291,7 @@ void zepyroShowMenu() {
     if (!popup)
         return;
 
-    auto controller = ZepyroMenuController::create(popup);
+    auto controller = ZepyroMenuController::create();
 
     if (controller)
         popup->addChild(controller, 10);
