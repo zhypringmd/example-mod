@@ -11,7 +11,7 @@ class $modify(ZepyroMenu, MenuLayer) {
 
         auto winSize = CCDirector::sharedDirector()->getWinSize();
 
-        auto buttonSprite = ButtonSprite::create(
+        auto sprite = ButtonSprite::create(
             "ZGDH",
             45,
             true,
@@ -22,13 +22,14 @@ class $modify(ZepyroMenu, MenuLayer) {
         );
 
         auto button = CCMenuItemSpriteExtra::create(
-            buttonSprite,
+            sprite,
             this,
             menu_selector(ZepyroMenu::openMenu)
         );
 
         auto menu = CCMenu::create();
         menu->addChild(button);
+
         menu->setPosition(
             winSize.width - 55.f,
             winSize.height - 45.f
@@ -42,8 +43,7 @@ class $modify(ZepyroMenu, MenuLayer) {
     void openMenu(CCObject*) {
         FLAlertLayer::create(
             "ZepyroGDHack",
-            "Welcome to ZepyroGDHack!\n\n"
-            "Your mod menu is running.",
+            "ZepyroGDHack is loaded!",
             "Close"
         )->show();
     }
