@@ -1,4 +1,5 @@
 
+
 {
   "geode": "5.11.2",
   "gd": {
@@ -34,6 +35,26 @@
       "name": "2.1 Wave Trail",
       "default": false
     },
+    "classic-wave-trail": {
+      "type": "bool",
+      "name": "Classic Wave Trail",
+      "default": false
+    },
+    "hitbox-trail": {
+      "type": "bool",
+      "name": "Hitbox Trail",
+      "default": false
+    },
+    "no-wave-effects": {
+      "type": "bool",
+      "name": "No Wave Effects",
+      "default": false
+    },
+    "no-particles": {
+      "type": "bool",
+      "name": "No Particles",
+      "default": false
+    },
     "no-effects": {
       "type": "bool",
       "name": "No Effects",
@@ -42,6 +63,26 @@
     "no-orb-rings": {
       "type": "bool",
       "name": "No Orb Rings",
+      "default": false
+    },
+    "custom-trail-color": {
+      "type": "bool",
+      "name": "Custom Trail Color",
+      "default": false
+    },
+    "custom-trail-opacity": {
+      "type": "bool",
+      "name": "Custom Trail Opacity",
+      "default": false
+    },
+    "rgb-trail": {
+      "type": "bool",
+      "name": "Rainbow Trail",
+      "default": false
+    },
+    "icon-unlock": {
+      "type": "bool",
+      "name": "Icon Unlock",
       "default": false
     },
 
@@ -54,9 +95,29 @@
       "name": "Noclip",
       "default": false
     },
+    "instant-respawn": {
+      "type": "bool",
+      "name": "Instant Respawn",
+      "default": false
+    },
+    "auto-retry": {
+      "type": "bool",
+      "name": "Auto Retry",
+      "default": false
+    },
+    "auto-checkpoint": {
+      "type": "bool",
+      "name": "Auto Checkpoint",
+      "default": false
+    },
     "start-position": {
       "type": "bool",
-      "name": "Start Position",
+      "name": "Start Position Helper",
+      "default": false
+    },
+    "show-trajectory": {
+      "type": "bool",
+      "name": "Show Player Trajectory",
       "default": false
     },
 
@@ -69,9 +130,19 @@
       "name": "Show Hitboxes",
       "default": false
     },
-    "hitbox-trail": {
+    "block-hitbox": {
       "type": "bool",
-      "name": "Hitbox Trail",
+      "name": "Block Hitbox",
+      "default": false
+    },
+    "rotation-hitbox": {
+      "type": "bool",
+      "name": "Rotation Hitbox",
+      "default": false
+    },
+    "player-core-hitbox": {
+      "type": "bool",
+      "name": "Player Core Hitbox",
       "default": false
     },
 
@@ -94,6 +165,21 @@
       "name": "TPS",
       "default": 240
     },
+    "level-progress-bar": {
+      "type": "bool",
+      "name": "Level Progress Bar",
+      "default": false
+    },
+    "accurate-percentage": {
+      "type": "bool",
+      "name": "Accurate Percentage",
+      "default": false
+    },
+    "fps-counter": {
+      "type": "bool",
+      "name": "FPS Counter",
+      "default": false
+    },
 
     "replay-title": {
       "type": "title",
@@ -102,6 +188,36 @@
     "replay-bot": {
       "type": "bool",
       "name": "Replay Bot",
+      "default": false
+    },
+    "replay-tps-bypass": {
+      "type": "bool",
+      "name": "TPS Bypass",
+      "default": false
+    },
+    "replay-speedhack": {
+      "type": "bool",
+      "name": "Speedhack",
+      "default": false
+    },
+    "replay-stepper": {
+      "type": "bool",
+      "name": "Stepper",
+      "default": false
+    },
+    "replay-backstepper": {
+      "type": "bool",
+      "name": "Backstepper",
+      "default": false
+    },
+    "replay-browser": {
+      "type": "bool",
+      "name": "Replay Browser",
+      "default": false
+    },
+    "save-replay": {
+      "type": "bool",
+      "name": "Save Replay",
       "default": false
     },
 
@@ -117,6 +233,11 @@
     "internal-renderer": {
       "type": "bool",
       "name": "Internal Renderer",
+      "default": false
+    },
+    "lossless-render": {
+      "type": "bool",
+      "name": "Lossless Replay Rendering",
       "default": false
     },
 
@@ -236,7 +357,7 @@
     },
     "safe-path-finder": {
       "type": "bool",
-      "name": "Safe Path Finder",
+      "name": "Pathfinder",
       "default": false
     },
 
@@ -264,9 +385,9 @@
       "name": "Custom Player Colors",
       "default": false
     },
-    "rgb-trail": {
+    "disable-shaders": {
       "type": "bool",
-      "name": "RGB Trail",
+      "name": "Disable Shaders",
       "default": false
     },
     "custom-death-screen": {
@@ -358,43 +479,6 @@
       "type": "bool",
       "name": "Completion Rate",
       "default": false
-    },
-
-"block-hitbox": {
-  "type": "bool",
-  "name": "Block Hitbox",
-  "default": true
-},
-"rotation-hitbox": {
-  "type": "bool",
-  "name": "Rotation Hitbox",
-  "default": true
-},
-"player-core-hitbox": {
-  "type": "bool",
-  "name": "Player Core Hitbox",
-  "default": true
-},
-"replay-speedhack": {
-  "type": "bool",
-  "name": "Speedhack",
-  "default": false
-},
-"replay-stepper": {
-  "type": "bool",
-  "name": "Stepper",
-  "default": false
-},
-"replay-backstepper": {
-  "type": "bool",
-  "name": "Backstepper",
-  "default": false
-},
-"icon-unlock": {
-  "type": "bool",
-  "name": "Icon Unlock",
-  "default": false
-   
     }
   }
 }
